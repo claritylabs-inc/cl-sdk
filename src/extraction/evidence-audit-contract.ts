@@ -11,16 +11,19 @@ import {
 } from "./evidence-audit-inventory";
 import { stableHash } from "../source/ids";
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface ExtractionAuditSnapshot {
   profile: PolicyOperationalProfile;
   document?: InsuranceDocument;
 }
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface ExtractionAuditBinding extends ExtractionAuditSnapshot {
   sourceSpans: SourceSpan[];
   sourceTree: DocumentSourceNode[];
   /** Original parser units, when normalization changed the completion's spans. */
   originalSourceSpans?: SourceSpan[];
 }
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface ExtractionAuditOptions {
   maxQuestionsPerCall?: number;
   maxRequestBytes?: number;
@@ -70,11 +73,13 @@ const auditIssueCodes = [
   "repair_scope_changed",
   "source_normalization_gap",
 ] as const;
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface ExtractionAuditIssue {
   code: (typeof auditIssueCodes)[number];
   direction: "forward" | "reverse" | "context";
   targetId: string;
 }
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface ExtractionAuditTraversal {
   total: number;
   attempted: number;
@@ -82,6 +87,7 @@ export interface ExtractionAuditTraversal {
   unresolved: number;
   manifestFingerprint: string;
 }
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface ExtractionAuditBatch {
   round: number;
   questionCount: number;
@@ -97,6 +103,7 @@ export interface ExtractionAuditBatch {
   usage?: { inputTokens: number; outputTokens: number };
   cost?: { status: "priced" | "unpriced"; costNanoUsd: number | null };
 }
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface ExtractionEvidenceAudit {
   version: "extraction-evidence-audit-v1";
   status: "not_run" | "shadow" | "verified_text" | "unresolved";
@@ -128,6 +135,7 @@ export interface ExtractionEvidenceAudit {
   evaluationId?: string;
   acceptanceThreshold?: number;
 }
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export const ExtractionAuditIssueSchema: z.ZodType<ExtractionAuditIssue> = z
   .object({
     code: z.enum(auditIssueCodes),
@@ -161,6 +169,7 @@ const batch = z
       .optional(),
   })
   .strict();
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export const ExtractionEvidenceAuditSchema: z.ZodType<ExtractionEvidenceAudit> =
   z
     .object({
@@ -287,6 +296,7 @@ export const ExtractionEvidenceAuditSchema: z.ZodType<ExtractionEvidenceAudit> =
         }
       }
     });
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface ExtractionAuditRepairRequest {
   snapshot: ExtractionAuditSnapshot;
   issues: ExtractionAuditIssue[];
@@ -298,6 +308,7 @@ export interface ExtractionAuditRepairRequest {
 }
 
 /** Validates diagnostic structure; never constitutes authorization or model proof. */
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function parseExtractionEvidenceAudit(
   value: unknown,
   binding?: ExtractionAuditBinding,
@@ -308,6 +319,7 @@ export function parseExtractionEvidenceAudit(
 }
 
 /** Reject changed snapshots and invented traversal totals/manifests before persistence. */
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function validateExtractionAuditBinding(
   audit: ExtractionEvidenceAudit,
   binding: ExtractionAuditBinding,

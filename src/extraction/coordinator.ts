@@ -25,6 +25,7 @@ import {
 import type { CoverageRecoveryDiagnostics } from "./coverage-recovery";
 import type { ExtractionAuditOptions, ExtractionEvidenceAudit } from "./evidence-audit";
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface ExtractorConfig extends DecisionConfig {
   generateObject: GenerateObject;
   onTokenUsage?: (usage: TokenUsage) => void;
@@ -38,6 +39,7 @@ export interface ExtractorConfig extends DecisionConfig {
   modelBudgetConstraints?: Partial<Record<ModelTaskKind, ModelBudgetConstraint>>;
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface ExtractionResult {
   evidenceAudit?: ExtractionEvidenceAudit;
   protocolVersion?: ExtractionProtocolVersion;
@@ -62,6 +64,7 @@ export interface ExtractionResult {
   reviewReport: ExtractionReviewReport;
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface ExtractOptions {
   evidenceAudit?: ExtractionAuditOptions;
   /** Caller-provided raw source spans for this document, reused for evidence grounding and optional persistence. */
@@ -74,8 +77,10 @@ export interface ExtractOptions {
   sectionStore?: ExtractionSectionStore;
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type ExtractionInput = PdfInput | DoclingExtractionInput;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function createExtractor(config: ExtractorConfig) {
   const {
     generateObject,

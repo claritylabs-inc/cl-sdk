@@ -14,6 +14,7 @@ export const DeclarationsExtractSchema = z.object({
 
 export type DeclarationsExtractResult = z.infer<typeof DeclarationsExtractSchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildDeclarationsPrompt(): string {
   return `You are an expert insurance document analyst. Extract all declarations page data from this document into a flexible key-value structure.
 

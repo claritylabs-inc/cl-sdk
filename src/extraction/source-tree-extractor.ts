@@ -43,6 +43,7 @@ import {
   type CoverageRecoveryDiagnostics,
 } from "./coverage-recovery";
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type SourceTreeFormHint = {
   formNumber?: string;
   editionDate?: string;
@@ -158,6 +159,7 @@ const OperationalProfilePromptSchema = z.object({
   sourceSpanIds: z.array(z.string()).optional(),
 });
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type ExtractionV3Result = {
   protocolVersion: ExtractionProtocolVersion;
   extractorVersion: string;
@@ -183,13 +185,16 @@ export type ExtractionV3Result = {
   performanceReport: PerformanceReport;
 };
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type ExtractionProtocolVersion = "source-tree-v1" | "source-tree-v2";
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type ExtractionSectionId =
   | "extraction_policy_core"
   | "extraction_policy_coverage"
   | "extraction_coverage_cleanup";
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type ExtractionSectionResult = {
   version: "extraction-section-result-v1";
   sectionId: ExtractionSectionId;
@@ -203,6 +208,7 @@ export type ExtractionSectionResult = {
   resultHash: string;
 };
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type ExtractionCompletionManifest = {
   version: "extraction-completion-manifest-v1";
   protocolVersion: ExtractionProtocolVersion;
@@ -220,6 +226,7 @@ export type ExtractionCompletionManifest = {
   manifestHash: string;
 };
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type ExtractionSectionStore = {
   load: (key: {
     sectionId: ExtractionSectionId;
@@ -2296,6 +2303,7 @@ async function cleanupOperationalCoverageSchedules(params: {
   });
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export async function runSourceTreeExtraction(params: {
   evidenceAudit?: ExtractionAuditOptions;
   auditProviderOptions?: Record<string, unknown>;

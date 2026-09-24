@@ -23,6 +23,7 @@ import {
   type ExtractionAuditRepairRequest,
   type ExtractionEvidenceAudit,
 } from "./evidence-audit-contract";
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export * from "./evidence-audit-contract";
 
 type AuditParams = ExtractionAuditBinding & {
@@ -80,7 +81,7 @@ function requiredQuestions(
   });
 }
 
-/** Bidirectional semantic diagnostics over exact supplied text and result snapshots. */
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export async function auditExtractionEvidence(
   params: AuditParams,
 ): Promise<ExtractionAuditSnapshot & { audit: ExtractionEvidenceAudit }> {

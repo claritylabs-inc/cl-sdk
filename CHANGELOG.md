@@ -1,3 +1,9 @@
+# Unreleased
+
+### Deprecated
+
+* mark the model-driven extraction pipeline for removal in the next major version
+
 # [4.8.0](https://github.com/claritylabs-inc/cl-sdk/compare/v4.7.1...v4.8.0) (2026-09-17)
 
 

@@ -1,2 +1,2 @@
-/** Text-evidence auditing for Node and non-Node hosts; no PDF/provider runtime. */
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export * from "./extraction/evidence-audit";

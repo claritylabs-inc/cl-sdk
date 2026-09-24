@@ -6,6 +6,8 @@ This file provides guidance to coding agents working with code in this repositor
 
 `@claritylabs/cl-sdk` (CL-SDK) is an open infrastructure layer for building AI agents that work with insurance. It is a pure TypeScript library for policy/quote extraction, application processing, query workflows, and agent prompts. It is provider-agnostic via plain callback functions (`GenerateText`, `GenerateObject`) and uses Zod schemas as the source of truth for runtime validation and TypeScript types.
 
+> **Deprecated: extraction pipeline.** The model-driven extraction pipeline (including Docling helpers and evidence audit) will be removed in the next major version. Hosts should run their own parser and section-scoped model extraction, and continue using the source/profile schemas and ACORD taxonomy helpers.
+
 ## Commands
 
 ```bash

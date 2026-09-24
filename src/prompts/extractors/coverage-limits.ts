@@ -29,6 +29,7 @@ export const CoverageLimitsSchema = z.object({
 
 export type CoverageLimitsResult = z.infer<typeof CoverageLimitsSchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildCoverageLimitsPrompt(): string {
   return `You are an expert insurance document analyst. Extract all coverage limits and deductibles from this document.
 

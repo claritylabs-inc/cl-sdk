@@ -40,6 +40,7 @@ export const PageMapChunkSchema = z.object({
 export type PageMapChunk = z.infer<typeof PageMapChunkSchema>;
 export type PageAssignment = z.infer<typeof PageAssignmentSchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildPageMapPrompt(
   templateHints: string,
   startPage: number,
@@ -111,6 +112,7 @@ Respond with JSON only.`;
 }
 
 /** Format form inventory entries as a concise hint for the page-map prompt. */
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function formatFormInventoryForPageMap(
   forms: Array<{
     formNumber: string;

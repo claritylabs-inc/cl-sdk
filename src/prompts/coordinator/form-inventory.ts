@@ -20,6 +20,7 @@ export const FormInventorySchema = z.object({
 export type FormInventoryEntry = z.infer<typeof FormInventoryEntrySchema>;
 export type FormInventoryResult = z.infer<typeof FormInventorySchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildFormInventoryPrompt(templateHints: string): string {
   return `You are building a form inventory for an insurance document.
 

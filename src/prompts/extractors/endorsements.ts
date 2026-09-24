@@ -73,6 +73,7 @@ export const EndorsementsSchema = z.object({
 
 export type EndorsementsResult = z.infer<typeof EndorsementsSchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildEndorsementsPrompt(): string {
   return `You are an expert insurance document analyst. Build a compact source-backed endorsement index for this document. Do not reproduce full endorsement language in the JSON output.
 

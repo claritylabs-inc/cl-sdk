@@ -44,13 +44,18 @@ export { CONTEXT_KEY_MAP } from "./schemas/context-keys";
 export * from "./case";
 
 // ── Extraction pipeline ──
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export { createExtractor } from "./extraction/coordinator";
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type { ExtractorConfig, ExtractionInput, ExtractionResult, ExtractOptions } from "./extraction/coordinator";
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export { runSourceTreeExtraction } from "./extraction/source-tree-extractor";
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export {
   compareExtractionProtocolCorpus,
   compareExtractionProtocolFixture,
 } from "./extraction/protocol-comparison";
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type {
   ExtractionCompletionManifest,
   ExtractionProtocolVersion,
@@ -59,16 +64,20 @@ export type {
   ExtractionSectionStore,
   ExtractionV3Result,
 } from "./extraction/source-tree-extractor";
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type {
   ExtractionProtocolCorpusComparison,
   ExtractionProtocolFixture,
   ExtractionProtocolFixtureComparison,
 } from "./extraction/protocol-comparison";
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export { runCoverageRecovery } from "./extraction/coverage-recovery";
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type {
   CoverageRecoveryDiagnostics,
   CoverageRecoveryResult,
 } from "./extraction/coverage-recovery";
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type {
   DoclingDocumentLike,
   DoclingExtractionInput,
@@ -78,6 +87,7 @@ export type {
   DoclingProvenanceLike,
   NormalizedDoclingDocument,
 } from "./extraction/docling";
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export {
   buildDoclingProviderOptions,
   getDoclingPageRangeText,
@@ -85,6 +95,7 @@ export {
   mergeSourceSpans,
   normalizeDoclingDocument,
 } from "./extraction/docling";
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export { chunkDocument } from "./extraction/chunking";
 
 // ── PDF operations ──
@@ -209,7 +220,9 @@ export type { ToolDefinition } from "./tools/definitions";
 export { DOCUMENT_LOOKUP_TOOL, COI_GENERATION_TOOL, COVERAGE_COMPARISON_TOOL, AGENT_TOOLS } from "./tools/definitions";
 
 // ── Extraction prompts (for advanced use) ──
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export { getExtractor } from "./prompts/extractors/index";
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type { ExtractorDef } from "./prompts/extractors/index";
 export { getTemplate } from "./prompts/templates/index";
 export type { DocumentTemplate } from "./prompts/templates/index";
@@ -219,4 +232,5 @@ export * from "./core/decision-questions";
 
 export * from "./core/decision-validation";
 export * from "./core/decision-evaluation";
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export * from "./extraction/evidence-audit";

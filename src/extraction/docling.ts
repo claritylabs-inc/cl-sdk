@@ -3,11 +3,13 @@ import { buildSourceSpan, sourceSpanTextHash } from "../source";
 
 type JsonRecord = Record<string, unknown>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface DoclingReferenceLike {
   $ref?: string;
   ref?: string;
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface DoclingProvenanceLike {
   page_no?: number;
   pageNo?: number;
@@ -15,6 +17,7 @@ export interface DoclingProvenanceLike {
   bbox?: unknown;
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface DoclingItemLike {
   self_ref?: string;
   selfRef?: string;
@@ -27,6 +30,7 @@ export interface DoclingItemLike {
   captions?: Array<string | DoclingReferenceLike>;
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface DoclingNodeLike {
   self_ref?: string;
   selfRef?: string;
@@ -34,6 +38,7 @@ export interface DoclingNodeLike {
   children?: Array<string | DoclingReferenceLike>;
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface DoclingDocumentLike {
   name?: string;
   texts?: DoclingItemLike[];
@@ -47,12 +52,14 @@ export interface DoclingDocumentLike {
   pages?: unknown;
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface DoclingExtractionInput {
   kind: "docling_document";
   document: DoclingDocumentLike;
   sourceKind?: SourceKind;
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface DoclingNormalizedUnit {
   ref: string;
   label?: string;
@@ -76,6 +83,7 @@ interface NormalizedDoclingTable {
   cells: NormalizedDoclingTableCell[];
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface NormalizedDoclingDocument {
   pageCount: number;
   fullText: string;
@@ -84,6 +92,7 @@ export interface NormalizedDoclingDocument {
   sourceSpans: SourceSpan[];
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function isDoclingExtractionInput(input: unknown): input is DoclingExtractionInput {
   return Boolean(
     input
@@ -94,6 +103,7 @@ export function isDoclingExtractionInput(input: unknown): input is DoclingExtrac
   );
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function normalizeDoclingDocument(
   document: DoclingDocumentLike,
   options: {
@@ -143,6 +153,7 @@ export function normalizeDoclingDocument(
   };
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function getDoclingPageRangeText(
   normalized: NormalizedDoclingDocument,
   startPage: number,
@@ -160,6 +171,7 @@ export function getDoclingPageRangeText(
   return lines.join("\n\n");
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildDoclingProviderOptions(
   normalized: NormalizedDoclingDocument,
   existingOptions?: Record<string, unknown>,
@@ -171,6 +183,7 @@ export function buildDoclingProviderOptions(
   };
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function mergeSourceSpans(spans: SourceSpan[]): SourceSpan[] {
   const seen = new Set<string>();
   const merged: SourceSpan[] = [];

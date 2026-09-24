@@ -18,6 +18,7 @@ export const DefinitionsSchema = z.object({
 
 export type DefinitionsResult = z.infer<typeof DefinitionsSchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildDefinitionsPrompt(): string {
   return `You are an expert insurance document analyst. Extract ALL substantive defined terms from this document. Preserve original wording verbatim.
 

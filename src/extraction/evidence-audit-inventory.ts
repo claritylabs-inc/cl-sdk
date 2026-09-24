@@ -27,6 +27,7 @@ const metadataKeys = new Set([
   "sourceTreeCanonical",
   "extractorNames",
 ]);
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface AuditFact {
   id: string;
   path: string;
@@ -37,6 +38,7 @@ export interface AuditFact {
 }
 const pointer = (key: string) => key.replace(/~/g, "~0").replace(/\//g, "~1");
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function inventoryExtractionEvidence(binding: ExtractionAuditBinding) {
   assertAuditJson({
     profile: binding.profile,
@@ -213,6 +215,7 @@ export function inventoryExtractionEvidence(binding: ExtractionAuditBinding) {
 }
 
 /** The schema catalog includes absent supported fields, not only extracted keys. */
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function auditSchemaCatalog(includeDocument: boolean): string[] {
   const paths = new Set<string>();
   function visit(
@@ -259,6 +262,7 @@ export function auditSchemaCatalog(includeDocument: boolean): string[] {
   return [...paths].sort();
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function readableAuditSpan(span: SourceSpan): boolean {
   return span.kind !== "pdf_image" && span.text.trim().length > 0;
 }

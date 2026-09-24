@@ -30,6 +30,7 @@ export const LossHistorySchema = z.object({
 
 export type LossHistoryResult = z.infer<typeof LossHistorySchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildLossHistoryPrompt(): string {
   return `You are an expert insurance document analyst. Extract all loss history and claims information from this document.
 

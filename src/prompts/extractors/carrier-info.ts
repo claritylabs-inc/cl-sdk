@@ -26,6 +26,7 @@ export const CarrierInfoSchema = z.object({
 
 export type CarrierInfoResult = z.infer<typeof CarrierInfoSchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildCarrierInfoPrompt(): string {
   return `You are an expert insurance document analyst. Extract carrier and policy identification information from this document.
 
