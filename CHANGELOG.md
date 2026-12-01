@@ -1,3 +1,10 @@
+## [4.8.1](https://github.com/claritylabs-inc/cl-sdk/compare/v4.8.0...v4.8.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **extraction:** deprecate model-driven extraction pipeline ([#12](https://github.com/claritylabs-inc/cl-sdk/issues/12)) ([b8f76e0](https://github.com/claritylabs-inc/cl-sdk/commit/b8f76e0d692e8f4ce842cdc9e6769ef01bbff904))
+
 # [4.8.0](https://github.com/claritylabs-inc/cl-sdk/compare/v4.7.1...v4.8.0) (2026-09-17)
 
 
