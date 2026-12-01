@@ -12,6 +12,8 @@ npm install @claritylabs/cl-sdk pdf-lib zod
 
 ## What It Does
 
+> **Deprecated: extraction pipeline.** The model-driven extraction pipeline, including its Docling adapter and evidence audit, will be removed in the next major version. Hosts should run their own parser and section-scoped model extraction, while continuing to use CL-SDK's source/profile schemas and ACORD taxonomy helpers.
+
 - **Document Extraction** — Source-tree extraction that turns parser-provided PDF spans into a canonical hierarchy of document, page group, form, endorsement, section, schedule, clause, table, row, cell, and text nodes. Form-inventory page ranges and parser title elements guide the hierarchy, but every node remains backed by real source spans. Operational policy facts are model-extracted, source-cited projections from that tree, not the canonical source of truth.
 - **Source Grounding** — Shared source spans, source nodes, hierarchical table row/cell evidence, source stores, quoted evidence validation, and deterministic evidence ordering across extraction, query, application, PCE, and case workflows.
 - **Query Agent** — Citation-backed question answering over stored source nodes, exact source spans, and inbound photos/PDFs/text with sub-question decomposition, bounded retrieval planning, attachment-only reasoning when retrieval is unnecessary, and grounding verification.

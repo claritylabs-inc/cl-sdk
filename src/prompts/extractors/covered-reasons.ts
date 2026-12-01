@@ -26,6 +26,7 @@ export const CoveredReasonsSchema = z.object({
 
 export type CoveredReasonsResult = z.infer<typeof CoveredReasonsSchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildCoveredReasonsPrompt(): string {
   return `You are an expert insurance document analyst. Extract ALL covered reasons from this document. Preserve original wording verbatim.
 

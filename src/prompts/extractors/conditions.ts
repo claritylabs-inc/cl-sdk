@@ -44,6 +44,7 @@ export const ConditionsSchema = z.object({
 
 export type ConditionsResult = z.infer<typeof ConditionsSchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildConditionsPrompt(): string {
   return `You are an expert insurance document analyst. Extract ALL policy conditions from this document. Preserve original language verbatim.
 

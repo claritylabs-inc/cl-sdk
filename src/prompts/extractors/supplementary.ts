@@ -37,6 +37,7 @@ export const SupplementarySchema = z.object({
 
 export type SupplementaryResult = z.infer<typeof SupplementarySchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildSupplementaryPrompt(alreadyExtractedSummary?: string): string {
   const exclusionBlock = alreadyExtractedSummary
     ? `\n\nIMPORTANT — The following facts have ALREADY been captured by prior extraction passes. Do NOT re-extract any of these. Your job is to find ADDITIONAL information that is missing from this list:\n\n${alreadyExtractedSummary}\n`

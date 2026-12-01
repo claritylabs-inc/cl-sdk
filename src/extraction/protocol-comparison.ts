@@ -1,11 +1,13 @@
 import type { PolicyOperationalProfile } from "../source/schemas";
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type ExtractionProtocolFixture = {
   id: string;
   v1: Partial<PolicyOperationalProfile>;
   v2: Partial<PolicyOperationalProfile>;
 };
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type ExtractionProtocolFixtureComparison = {
   id: string;
   criticalFactRegressions: string[];
@@ -13,6 +15,7 @@ export type ExtractionProtocolFixtureComparison = {
   passed: boolean;
 };
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type ExtractionProtocolCorpusComparison = {
   fixtureCount: number;
   passedFixtureCount: number;
@@ -64,6 +67,7 @@ function coverageMatches(baseline: Coverage, candidate: Coverage): boolean {
   return Boolean(normalize(baseline.name) && normalize(baseline.name) === normalize(candidate.name));
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function compareExtractionProtocolFixture(
   fixture: ExtractionProtocolFixture,
 ): ExtractionProtocolFixtureComparison {
@@ -95,6 +99,7 @@ export function compareExtractionProtocolFixture(
   };
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function compareExtractionProtocolCorpus(
   fixtures: readonly ExtractionProtocolFixture[],
 ): ExtractionProtocolCorpusComparison {

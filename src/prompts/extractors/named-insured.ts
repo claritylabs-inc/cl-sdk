@@ -51,6 +51,7 @@ export const NamedInsuredSchema = z.object({
 
 export type NamedInsuredResult = z.infer<typeof NamedInsuredSchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildNamedInsuredPrompt(): string {
   return `You are an expert insurance document analyst. Extract all named insured information from this document.
 

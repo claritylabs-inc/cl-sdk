@@ -26,6 +26,7 @@ function firstString(item: Record<string, unknown>, keys: string[]): string | un
  * Break a validated document into retrieval-friendly chunks.
  * Each chunk has a deterministic ID, type tag, text for embedding, and metadata for filtering.
  */
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function chunkDocument(doc: InsuranceDocument): DocumentChunk[] {
   const ensureArray = (v: unknown) => (Array.isArray(v) ? v : []);
   doc = {

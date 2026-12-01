@@ -46,6 +46,7 @@ export const SectionsSchema = z.object({
 
 export type SectionsResult = z.infer<typeof SectionsSchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildSectionsPrompt(): string {
   return `You are an expert insurance document analyst. Build a compact source-backed section index for this document. Do not reproduce full policy language in the JSON output.
 

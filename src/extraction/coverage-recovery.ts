@@ -58,6 +58,7 @@ const CoverageRecoveryCandidateSchema = z.object({
 type RecoveryRegion = z.infer<typeof RecoveryRegionSchema>;
 type CoverageRecoveryCandidate = z.infer<typeof CoverageRecoveryCandidateSchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type CoverageRecoveryDiagnostics = {
   version: typeof COVERAGE_RECOVERY_VERSION;
   status: "disabled" | "succeeded" | "failed";
@@ -71,6 +72,7 @@ export type CoverageRecoveryDiagnostics = {
   warnings: string[];
 };
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export type CoverageRecoveryResult = {
   operationalProfile: PolicyOperationalProfile;
   diagnostics: CoverageRecoveryDiagnostics;
@@ -734,10 +736,12 @@ function emptyDiagnostics(status: CoverageRecoveryDiagnostics["status"]): Covera
   };
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function disabledCoverageRecoveryDiagnostics(): CoverageRecoveryDiagnostics {
   return emptyDiagnostics("disabled");
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export async function recoverOperationalProfileCoverage(params: {
   decisions?: ExtractionDecisionConfig;
   sourceTree: DocumentSourceNode[];
@@ -944,6 +948,7 @@ export async function recoverOperationalProfileCoverage(params: {
   }
 }
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export async function runCoverageRecovery(
   params: DecisionConfig & {
     sourceTree: DocumentSourceNode[];

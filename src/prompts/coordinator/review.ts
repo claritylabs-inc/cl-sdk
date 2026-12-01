@@ -13,6 +13,7 @@ export const ReviewResultSchema = z.object({
 });
 export type ReviewResult = z.infer<typeof ReviewResultSchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildReviewPrompt(
   templateExpected: string[],
   extractedKeys: string[],

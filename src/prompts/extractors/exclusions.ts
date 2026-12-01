@@ -42,6 +42,7 @@ export const ExclusionsSchema = z.object({
 
 export type ExclusionsResult = z.infer<typeof ExclusionsSchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildExclusionsPrompt(): string {
   return `You are an expert insurance document analyst. Extract ALL exclusions from this document. Preserve original language verbatim.
 

@@ -49,6 +49,7 @@ export const PremiumBreakdownSchema = z.object({
 
 export type PremiumBreakdownResult = z.infer<typeof PremiumBreakdownSchema>;
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export function buildPremiumBreakdownPrompt(): string {
   return `You are an expert insurance document analyst. Extract all premium and cost information from this document.
 
