@@ -14,6 +14,7 @@ import { buildSupplementaryPrompt, SupplementarySchema } from "./supplementary";
 import { buildDefinitionsPrompt, DefinitionsSchema } from "./definitions";
 import { buildCoveredReasonsPrompt, CoveredReasonsSchema } from "./covered-reasons";
 
+/** @deprecated Hosts should run their own section-scoped extraction; this pipeline will be removed in the next major version. */
 export interface ExtractorDef {
   buildPrompt: () => string;
   schema: ZodSchema;
